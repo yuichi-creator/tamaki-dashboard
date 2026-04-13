@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社玉置 ダッシュボード</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f5f5f5; color: #333; }
+    .header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 12px; }
+    .header h1 { font-size: 18px; font-weight: 500; }
+    .header p { font-size: 12px; color: #888; margin-top: 2px; }
+    .back-btn { display: none; background: none; border: 1px solid #ddd; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 13px; color: #555; }
+    .back-btn:hover { background: #f0f0f0; }
+    .container { padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 11px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.08em; margin: 1.5rem 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 1rem 1.1rem; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; gap: 8px; }
+    .card:hover { border-color: #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .pink { background: #FBEAF0; }
+    .blue { background: #E6F1FB; }
+    .teal { background: #E1F5EE; }
+    .amber { background: #FAEEDA; }
+    .purple { background: #EEEDFE; }
+    .green { background: #EAF3DE; }
+    .card-title { font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .card-sub { font-size: 11px; color: #888; }
+    .badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 100px; }
+    .badge-done { background: #EAF3DE; color: #3B6D11; }
+    .badge-new { background: #E6F1FB; color: #185FA5; }
+    #iframe-view { display: none; width: 100%; height: calc(100vh - 70px); border: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <button class="back-btn" id="backBtn" onclick="showDashboard()">← 戻る</button>
+    <div>
+      <h1>株式会社玉置 ダッシュボード</h1>
+      <p>社長確認用 — 各項目をタップして詳細へ</p>
+    </div>
+  </div>
+
+  <iframe id="iframe-view" src=""></iframe>
+
+  <div class="container" id="dashboard">
+
+    <div class="section-label">Instagram 運用状況</div>
+    <div class="grid">
+      <div class="card" onclick="go('#')"><div class="card-icon pink">📸</div><div class="card-title">文具のたまおき 本店</div><div class="card-sub">月別フォロワー・投稿数</div></div>
+      <div class="card" onclick="go('#')"><div class="card-icon pink">📸</div><div class="card-title">クルール</div><div class="card-sub">月別フォロワー・投稿数</div></div>
+      <div class="card" onclick="go('#')"><div class="card-icon pink">📸</div><div class="card-title">カフェクルール</div><div class="card-sub">月別フォロワー・投稿数</div></div>
+      <div class="card" onclick="go('#')"><div class="card-icon pink">📸</div><div class="card-title">ライフクリップ</div><div class="card-sub">月別フォロワー・投稿数</div></div>
+      <div class="card" onclick="go('#')"><div class="card-icon pink">📸</div><div class="card-title">文具のたまおき 宗像店</div><div class="card-sub">月別フォロワー・投稿数</div></div>
+    </div>
+
+    <div class="section-label">LINE</div>
+    <div class="grid">
+      <div class="card" onclick="go('#')"><div class="card-icon teal">💬</div><div class="card-title">LINE公式アカウント</div><div class="card-sub">友だち数・配信状況</div></div>
+    </div>
+
+    <div class="section-label">HP アクセス状況</div>
+    <div class="grid">
+      <div class="card" onclick="go('#')"><div class="card-icon blue">🌐</div><div class="card-title">株式会社玉置 HP</div><div class="card-sub">月別アクセス数・PV</div></div>
+      <div class="card" onclick="go('#')"><div class="card-icon blue">🌐</div><div class="card-title">クルール・カフェクルール HP</div><div class="card-sub">月別アクセス数・PV</div></div>
+    </div>
+
+    <div class="section-label">デザイナー制作売上管理</div>
+    <div class="grid">
+      <div class="card" onclick="go('https://script.google.com/macros/s/AKfycbw58sH_QL6nsLKahEEaGviZ4FTOgmsp7Nb8gbn8eavVdxyToSToy5Ct4J5dwPoHJXQw/exec')"><div class="card-icon purple">🎨</div><div class="card-title">デザイナー 今月の制作売上</div><div class="card-sub">月別売上集計</div><span class="badge badge-done">制作済み</span></div>
+    </div>
+
+    <div class="section-label">セール時情報</div>
+    <div class="grid">
+      <div class="card" onclick="go('https://script.google.com/macros/s/AKfycbxYaNCSD9f3zLkQhGOWpyDMVxf0RmfUtEz50nndWCdPjZEWH178qWxyHGkGb_5bbuBn/exec')"><div class="card-icon amber">🅿️</div><div class="card-title">駐車場ナンバー集計</div><div class="card-sub">ナンバー入力・集計システム</div><span class="badge badge-done">制作済み</span></div>
+    </div>
+
+    <div class="section-label">オンラインショップ売上</div>
+    <div class="grid">
+      <div class="card" onclick="go('#')"><div class="card-icon green">🛒</div><div class="card-title">クルール オンラインショップ</div><div class="card-sub">売上管理表</div><span class="badge badge-new">新規</span></div>
+    </div>
+
+  </div>
+
+  <script>
+    function go(url) {
+      if (url === '#') return;
+      var iframe = document.getElementById('iframe-view');
+      var dashboard = document.getElementById('dashboard');
+      var backBtn = document.getElementById('backBtn');
+      iframe.src = url;
+      iframe.style.display = 'block';
+      dashboard.style.display = 'none';
+      backBtn.style.display = 'inline-block';
+    }
+
+    function showDashboard() {
+      var iframe = document.getElementById('iframe-view');
+      var dashboard = document.getElementById('dashboard');
+      var backBtn = document.getElementById('backBtn');
+      iframe.src = '';
+      iframe.style.display = 'none';
+      dashboard.style.display = 'block';
+      backBtn.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
